@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análise de Vaga</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Analisador de Vagas</h1>
+      <p>Preencha os requisitos da vaga e descubra os profissionais mais alinhados.</p>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <h2>Dados da vaga</h2>
+        <form id="vagaForm" novalidate>
+          <div class="field">
+            <label for="escolaridade">Grau de escolaridade</label>
+            <input id="escolaridade" name="escolaridade" placeholder="Ex.: Graduação completa" autocomplete="on">
+          </div>
+
+          <div class="field">
+            <label for="obrigatorios">Conhecimentos obrigatórios</label>
+            <textarea id="obrigatorios" name="obrigatorios" placeholder="Separe por vírgulas os requisitos indispensáveis"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="desejados">Conhecimentos desejados</label>
+            <textarea id="desejados" name="desejados" placeholder="Separe por vírgulas os diferenciais desejados"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="experiencia">Tempo de experiência (anos)</label>
+            <input id="experiencia" name="experiencia" type="number" min="0" step="0.5" placeholder="Ex.: 3">
+          </div>
+
+          <div class="field">
+            <label for="observacoes">Outras observações</label>
+            <textarea id="observacoes" name="observacoes" placeholder="Informações adicionais sobre a vaga"></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="submit">Analisar vaga</button>
+            <button type="reset" class="reset">Limpar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card results">
+        <div class="results-header">
+          <h2>Resultados</h2>
+          <span id="status" class="status">Preencha o formulário para iniciar a análise.</span>
+        </div>
+        <div id="resultado" class="results-list" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="perfil-template">
+    <article class="profile">
+      <header>
+        <div class="profile-header">
+          <h3 class="profile-name"></h3>
+          <span class="profile-score"></span>
+        </div>
+        <a class="profile-link" target="_blank" rel="noopener">LinkedIn</a>
+      </header>
+      <p class="profile-reason"></p>
+    </article>
+  </template>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
